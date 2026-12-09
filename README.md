@@ -22,3 +22,10 @@ Published with GitHub Pages from the `docs/` folder: https://het2026.github.io/P
 - `project/Main.dc.html` - the whole site (single design-canvas page)
 - `project/canvas.json` - canvas index
 - `docs/index.html` and `docs/support.js` - the standalone web version (same page plus the design-component runtime)
+
+## New: 3D and interactive home page
+
+- 3D tilt hero scene, scroll-reveal animations and counters (respects reduced-motion)
+- Illustrated cards (drawn as SVG, not photos)
+- Interactive demos: kitchen score and temperature danger zone
+- Nine food-safety articles with search and categories (general guidance, not legal or medical advice)

@@ -19,6 +19,35 @@ button{cursor:pointer}
 .ps a{color:var(--brand)}
 .ps button:focus-visible,.ps a:focus-visible,.ps input:focus-visible,.ps select:focus-visible,.ps textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.ps.rv .reveal{opacity:0;transform:translateY(28px)}
+.ps.rv .reveal.in{opacity:1;transform:none}
+.tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,box-shadow .25s ease}
+.tilt:hover{box-shadow:0 18px 40px rgba(0,0,0,.16)}
+.scene{perspective:1300px;position:relative;min-height:480px;flex:1 1 420px}
+.scene-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-12deg));transition:transform .2s ease-out}
+.ly{position:absolute}
+.fl1{animation:psFloat 5s ease-in-out infinite}
+.fl2{animation:psFloat 6.5s ease-in-out -2s infinite}
+.fl3{animation:psFloat 7.5s ease-in-out -4s infinite}
+@keyframes psFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes psSwing{0%,100%{transform:rotateY(-24deg)}50%{transform:rotateY(24deg)}}
+@keyframes psCube{from{transform:rotateX(-24deg) rotateY(0deg)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.swing3d{animation:psSwing 6s ease-in-out infinite;transform-style:preserve-3d}
+.cube{width:84px;height:84px;position:relative;transform-style:preserve-3d;animation:psCube 14s linear infinite}
+.cube i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--brand);color:var(--brand-ink);border:2px solid var(--card);border-radius:14px;backface-visibility:hidden}
+.cube i:nth-child(1){transform:rotateY(0deg) translateZ(42px)}
+.cube i:nth-child(2){transform:rotateY(90deg) translateZ(42px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(42px)}
+.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(42px)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.ps[data-theme=dark] .blob{opacity:.1;filter:blur(70px) grayscale(1)}
+.ps[data-theme=dark] .illu{filter:grayscale(1) contrast(1.1)}
+.ringfg{transition:stroke-dashoffset .6s ease}
+.tempmark{transition:left .15s ease}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+@media (prefers-reduced-motion:reduce){.fl1,.fl2,.fl3,.swing3d,.cube{animation:none}.ps.rv .reveal{opacity:1;transform:none}.tilt,.scene-in,.ringfg,.tempmark{transition:none}}
+button.card{display:flex !important;flex-direction:column;justify-content:flex-start;align-items:stretch;color:var(--ink);font:inherit;font-family:inherit}
 @media print{.topbar,aside,.noprint,.toast{display:none !important}}
 .topbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .logo{display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:6px 0;font-weight:800;font-size:22px;color:var(--ink);letter-spacing:-0.02em;min-height:44px}
@@ -183,14 +212,58 @@ button{cursor:pointer}
 <div>Points serious cases to the official channels.</div>
 </div>
 </div>
-<div class="card" style="flex: 1 1 400px; padding: 28px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 8px"><div style="font-weight: 700">Today at Sample Kitchen</div><span class="badge b-ok">Sample view</span></div>
-<div class="g3" style="gap: 12px; margin-bottom: 16px">
-<div style="background: var(--soft); border-radius: 12px; padding: 14px"><div class="muted" style="font-size: 12px">Checklist</div><div style="font-size: 26px; font-weight: 800; color: var(--brand)">{{chkPct}}</div></div>
-<div style="background: var(--soft); border-radius: 12px; padding: 14px"><div class="muted" style="font-size: 12px">New feedback</div><div style="font-size: 26px; font-weight: 800">{{newFbCount}}</div></div>
-<div style="background: var(--soft); border-radius: 12px; padding: 14px"><div class="muted" style="font-size: 12px">Overdue documents</div><div style="font-size: 26px; font-weight: 800">{{overdueCount}}</div></div>
+<div class="scene" aria-hidden="false" role="img" aria-label="Illustration of the Hygieo dashboard, a table QR code and a verified badge floating in 3D">
+<div class="blob" style="width: 260px; height: 260px; background: #12B5A0; left: 4%; top: 6%"></div>
+<div class="blob" style="width: 220px; height: 220px; background: #FFB547; right: 2%; bottom: 8%"></div>
+<div class="scene-in">
+<div class="ly glass" style="left: 4%; top: 12%; width: 74%; padding: 20px; transform: translateZ(10px)">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px"><div style="font-weight: 800">Today at Sample Kitchen</div><span class="badge b-ok">Sample view</span></div>
+<div class="g3" style="gap: 10px; margin-bottom: 12px">
+<div style="background: var(--soft); border-radius: 12px; padding: 12px"><div class="muted" style="font-size: 12px">Checklist</div><div style="font-size: 24px; font-weight: 800; color: var(--brand)">{{chkPct}}</div></div>
+<div style="background: var(--soft); border-radius: 12px; padding: 12px"><div class="muted" style="font-size: 12px">New feedback</div><div style="font-size: 24px; font-weight: 800">{{newFbCount}}</div></div>
+<div style="background: var(--soft); border-radius: 12px; padding: 12px"><div class="muted" style="font-size: 12px">Overdue</div><div style="font-size: 24px; font-weight: 800">{{overdueCount}}</div></div>
 </div>
-<div style="border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.5"><div style="font-weight: 700; margin-bottom: 4px">Table 6 · 2 stars · Private to you</div>The water jug looked unclean. <span style="color: var(--brand); font-weight: 700">Reply and resolve</span></div>
+<div style="border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.5"><div style="font-weight: 700; margin-bottom: 4px">Table 6 · 2 stars · Private to you</div>The water jug looked unclean. <span style="color: var(--brand); font-weight: 700">Reply and resolve</span></div>
+</div>
+<div class="ly fl1" style="right: 2%; top: 0; transform: translateZ(110px)"><div class="swing3d"><svg width="132" height="150" viewBox="0 0 120 136" aria-hidden="true" style="filter: drop-shadow(0 14px 18px rgba(0,0,0,.28))"><path d="M60 6l50 18v38c0 32-21 54-50 68C31 116 10 94 10 62V24z" style="fill: var(--brand)"/><path d="M60 30C60 30 40 52 40 68a20 20 0 0 0 40 0C80 52 60 30 60 30z" style="fill: var(--brand-ink)"/><path d="M50 68l8 8 14-15" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--brand)"/></svg></div></div>
+<div class="ly fl2 glass" style="left: 0; bottom: 8%; padding: 10px 16px; font-weight: 700; font-size: 14px; transform: translateZ(90px)">Fridge 4°C · Ticked</div>
+<div class="ly fl3 glass" style="left: 30%; bottom: -2%; padding: 10px 16px; font-weight: 700; font-size: 14px; transform: translateZ(120px)">Licence renewed in time</div>
+<div class="ly fl2 glass" style="right: 0; top: 46%; padding: 12px; transform: translateZ(70px)"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg><div style="font-size: 12px; font-weight: 700; text-align: center">Scan to give feedback</div></div>
+<div class="ly fl1" style="right: 12%; bottom: 2%; transform: translateZ(60px)"><div class="cube" aria-hidden="true">
+<i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M4 12v7h14v-4"/></svg></i>
+<i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/></svg></i>
+<i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></i>
+<i><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></i>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 8px">
+<div class="g4">
+<div class="card reveal" style="text-align: center"><div style="font-size: 42px; font-weight: 800; color: var(--brand)"><span class="cnt" data-to="16">16</span></div><div class="muted" style="font-size: 14px">daily checklist points</div></div>
+<div class="card reveal" style="text-align: center"><div style="font-size: 42px; font-weight: 800; color: var(--brand)"><span class="cnt" data-to="3">3</span></div><div class="muted" style="font-size: 14px">warnings before escalation</div></div>
+<div class="card reveal" style="text-align: center"><div style="font-size: 42px; font-weight: 800; color: var(--brand)"><span class="cnt" data-to="9">9</span></div><div class="muted" style="font-size: 14px">cities in the sample directory</div></div>
+<div class="card reveal" style="text-align: center"><div style="font-size: 42px; font-weight: 800; color: var(--brand)"><span class="cnt" data-to="3">3</span></div><div class="muted" style="font-size: 14px">languages, with voice</div></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<h2 class="h2 reveal">See it in the kitchen and at the table</h2>
+<p class="muted reveal" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Hover over a card. These are illustrations of the product, not photos of real restaurants.</p>
+<div class="g3">
+<div class="card tilt reveal" style="padding: 0; overflow: hidden">
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a tablet with a daily checklist and a thermometer"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B5A0"/><stop offset="1" stop-color="#0B6E8F"/></linearGradient></defs><rect width="320" height="200" fill="url(#gA)"/><circle cx="270" cy="30" r="46" fill="#ffffff" opacity=".12"/><circle cx="40" cy="175" r="60" fill="#ffffff" opacity=".1"/><rect x="70" y="26" width="150" height="150" rx="16" fill="#ffffff"/><rect x="70" y="26" width="150" height="30" rx="16" fill="#1D2B3A"/><rect x="70" y="40" width="150" height="16" fill="#1D2B3A"/><circle cx="92" cy="41" r="5" fill="#FFB547"/><rect x="104" y="37" width="60" height="8" rx="4" fill="#ffffff" opacity=".7"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="72" width="16" height="16" rx="4" fill="#12B5A0" stroke="none"/><path d="M90 80l3 3 5-6" stroke="#fff"/><rect x="86" y="102" width="16" height="16" rx="4" fill="#12B5A0" stroke="none"/><path d="M90 110l3 3 5-6" stroke="#fff"/><rect x="86" y="132" width="16" height="16" rx="4" fill="#E3E8EE" stroke="none"/></g><rect x="112" y="76" width="86" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="106" width="70" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="136" width="80" height="8" rx="4" fill="#E3E8EE"/><rect x="238" y="58" width="16" height="84" rx="8" fill="#ffffff"/><circle cx="246" cy="150" r="16" fill="#FF6B6B"/><rect x="242" y="96" width="8" height="52" rx="4" fill="#FF6B6B"/><path d="M262 70h12M262 90h8M262 110h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 62c-10-2-14-14-6-20 2-9 16-11 20-3 8-3 16 6 12 14-2 5-6 7-10 7v14H36V62z" fill="#ffffff"/><rect x="34" y="76" width="26" height="6" rx="3" fill="#E3E8EE"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Daily checklist</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Tick 16 points, log temperatures and attach photo proof, by tap or by voice.</p></div>
+</div>
+<div class="card tilt reveal" style="padding: 0; overflow: hidden">
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a table with a plate and a QR code stand"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs><rect width="320" height="200" fill="url(#gB)"/><circle cx="50" cy="40" r="50" fill="#ffffff" opacity=".14"/><ellipse cx="160" cy="150" rx="140" ry="34" fill="#8A4B2A"/><ellipse cx="160" cy="142" rx="140" ry="34" fill="#B96A3C"/><ellipse cx="110" cy="132" rx="52" ry="16" fill="#ffffff"/><ellipse cx="110" cy="130" rx="38" ry="11" fill="#F1F4F8"/><circle cx="100" cy="124" r="10" fill="#6FCF97"/><circle cx="118" cy="126" r="9" fill="#FF8A4C"/><circle cx="108" cy="119" r="7" fill="#FFD36B"/><rect x="206" y="62" width="64" height="76" rx="10" fill="#ffffff" transform="rotate(-6 238 100)"/><g fill="#1D2B3A" transform="rotate(-6 238 100)"><rect x="216" y="72" width="16" height="16"/><rect x="244" y="72" width="16" height="16"/><rect x="216" y="100" width="16" height="16"/><rect x="238" y="96" width="8" height="8"/><rect x="250" y="106" width="10" height="10"/><rect x="238" y="112" width="8" height="8"/></g><rect x="214" y="120" width="48" height="6" rx="3" fill="#12B5A0" transform="rotate(-6 238 100)"/><rect x="40" y="34" width="104" height="40" rx="20" fill="#ffffff"/><path d="M62 74l-8 14 22-14z" fill="#ffffff"/><circle cx="62" cy="54" r="5" fill="#12B5A0"/><rect x="74" y="49" width="56" height="8" rx="4" fill="#C9D3DD"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">QR code on the table</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Diners scan and send private feedback in seconds. No app, no public post.</p></div>
+</div>
+<div class="card tilt reveal" style="padding: 0; overflow: hidden">
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of documents with a verified shield badge"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C63FF"/><stop offset="1" stop-color="#3B3B98"/></linearGradient></defs><rect width="320" height="200" fill="url(#gC)"/><circle cx="280" cy="170" r="60" fill="#ffffff" opacity=".12"/><rect x="48" y="34" width="110" height="140" rx="10" fill="#ffffff" transform="rotate(-8 103 104)"/><rect x="84" y="26" width="110" height="140" rx="10" fill="#F1F4F8" transform="rotate(4 139 96)"/><g fill="#C9D3DD"><rect x="100" y="50" width="70" height="8" rx="4"/><rect x="100" y="70" width="80" height="8" rx="4"/><rect x="100" y="90" width="56" height="8" rx="4"/><rect x="100" y="110" width="76" height="8" rx="4"/></g><path d="M236 40l50 18v38c0 32-21 54-50 68-29-14-50-36-50-68V58z" fill="#12B5A0"/><path d="M236 70c0 0-20 22-20 38a20 20 0 0 0 40 0c0-16-20-38-20-38z" fill="#ffffff"/><path d="M226 108l8 8 14-15" fill="none" stroke="#12B5A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="150" r="22" fill="#FFB547"/><circle cx="82" cy="150" r="15" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M75 150l5 5 9-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Inspection-ready</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Licences, records and warnings on one page, with a streak badge to show your diners.</p></div>
+</div>
 </div>
 </section>
 
@@ -202,6 +275,37 @@ button{cursor:pointer}
 <sc-for list="{{howSteps}}" as="h" hint-placeholder-count="3">
 <div class="card"><div style="font-size: 36px; font-weight: 800; color: var(--brand)">{{h.n}}</div><h3 class="h3" style="margin: 6px 0 8px">{{h.t}}</h3><p class="muted" style="margin: 0; line-height: 1.6">{{h.d}}</p></div>
 </sc-for>
+</div>
+</section>
+
+<section id="try" class="wrap sec">
+<h2 class="h2 reveal">Try it yourself</h2>
+<p class="muted reveal" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Two small interactive demos. Nothing is saved.</p>
+<div class="g2">
+<div class="card reveal" style="padding: 28px">
+<h3 class="h3" style="margin-bottom: 4px">Kitchen score</h3>
+<p class="muted" style="margin: 0 0 16px; font-size: 14px">Tick what your kitchen already does.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<div style="position: relative; width: 140px; height: 140px; flex: none">
+<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Kitchen score {{demoScore}} percent"><circle cx="70" cy="70" r="54" fill="none" stroke-width="12" style="stroke: var(--line)"/><circle class="ringfg" cx="70" cy="70" r="54" fill="none" stroke-width="12" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="339.3" style="{{demoRing}}"/></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div style="font-size: 32px; font-weight: 800">{{demoScore}}%</div></div>
+</div>
+<div style="flex: 1 1 200px; min-width: 0"><div class="badge b-ok" style="margin-bottom: 6px">{{demoTier}}</div><div class="muted" style="font-size: 14px; line-height: 1.5">{{demoMsg}}</div></div>
+</div>
+<div style="display: grid; gap: 8px; margin-top: 18px"><sc-for list="{{demoItems}}" as="d" hint-placeholder-count="6"><button class="tick {{d.cls}}" onClick="{{d.toggle}}" aria-pressed="{{d.on}}"><span>{{d.label}}</span><span style="font-size: 12px; font-weight: 700; flex: none">{{d.state}}</span></button></sc-for></div>
+</div>
+<div class="card reveal" style="padding: 28px">
+<h3 class="h3" style="margin-bottom: 4px">Temperature danger zone</h3>
+<p class="muted" style="margin: 0 0 16px; font-size: 14px">Drag the slider to set the food temperature.</p>
+<div style="font-size: 52px; font-weight: 800; line-height: 1">{{demoTemp}}°C</div>
+<div class="badge {{tempBadge}}" style="margin: 10px 0 12px; white-space: normal">{{tempZone}}</div>
+<div class="illu" style="position: relative; height: 18px; border-radius: 9px; overflow: hidden; display: flex; margin: 18px 0 8px"><div style="width: 5%; background: #12B5A0"></div><div style="width: 55%; background: #FF6B6B"></div><div style="width: 40%; background: #FFB547"></div></div>
+<div style="position: relative; height: 14px"><div class="tempmark" style="{{tempMark}}"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 0l8 12H0z" style="fill: var(--ink)"/></svg></div></div>
+<input type="range" min="0" max="100" value="{{demoTemp}}" onInput="{{onDemoTemp}}" aria-label="Food temperature in degrees Celsius" style="width: 100%; margin: 6px 0 14px; accent-color: var(--brand)">
+<div class="row" style="gap: 8px; margin-bottom: 14px"><sc-for list="{{tempPresets}}" as="p" hint-placeholder-count="3"><button class="chip {{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for></div>
+<div class="muted" style="font-size: 14px; line-height: 1.55">{{tempMsg}}</div>
+<div class="muted" style="font-size: 12px; margin-top: 8px">Cold at 5°C or below, hot at 60°C or above, as in WHO's Five Keys to Safer Food.</div>
+</div>
 </div>
 </section>
 
@@ -230,6 +334,21 @@ button{cursor:pointer}
 <div class="step"><div style="display: flex; justify-content: space-between; gap: 10px"><strong>{{s.t}}</strong><span style="font-size: 13px; font-weight: 700">{{s.day}}</span></div><div style="font-size: 14px; line-height: 1.5; margin-top: 4px">{{s.d}}</div></div>
 </sc-for>
 </div>
+</div>
+</section>
+
+<section id="learn" class="wrap sec">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 24px">
+<div><h2 class="h2 reveal">Learn food safety</h2><p class="muted reveal" style="font-size: 17px; margin: 0; max-width: 640px">Short, plain-language articles for restaurant teams and diners.</p></div>
+<button class="btn btn-g" onClick="{{goLearn}}">See all articles</button>
+</div>
+<div class="g3">
+<sc-for list="{{artFeatured}}" as="a" hint-placeholder-count="3">
+<button class="card tilt reveal" style="text-align: left; padding: 0; overflow: hidden; display: block; width: 100%; cursor: pointer" onClick="{{a.open}}">
+<div class="illu" style="{{a.coverStyle}}; height: 150px; position: relative; display: flex; align-items: center; justify-content: center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"/></svg><span class="badge" style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.92); color: #111">{{a.cat}}</span></div>
+<div style="padding: 18px 20px 20px"><h3 class="h3" style="margin-bottom: 6px">{{a.title}}</h3><p class="muted" style="margin: 0 0 10px; font-size: 14px; line-height: 1.55">{{a.sum}}</p><div class="muted" style="font-size: 13px; font-weight: 600">{{a.mins}} min read</div></div>
+</button>
+</sc-for>
 </div>
 </section>
 
@@ -286,6 +405,60 @@ button{cursor:pointer}
 </div>
 </div>
 </section>
+</sc-if>
+
+<!-- LEARN -->
+<sc-if value="{{isLearn}}" hint-placeholder-val="{{false}}">
+<section class="wrap" style="padding-top: 40px; padding-bottom: 64px">
+<sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}"><button class="btn btn-g" style="margin-bottom: 18px" onClick="{{goLogo}}">Back to my dashboard</button></sc-if>
+<span class="badge b-ok">Learn</span>
+<h1 style="font-size: 44px; line-height: 1.1; letter-spacing: -0.03em; margin: 14px 0 10px; font-weight: 800">Food safety articles</h1>
+<p class="muted" style="font-size: 18px; line-height: 1.6; margin: 0 0 22px; max-width: 700px">Plain-language guides for restaurant teams and diners. General information, not legal or medical advice.</p>
+<div class="row" style="margin-bottom: 14px"><sc-for list="{{artCatChips}}" as="c" hint-placeholder-count="6"><button class="chip {{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.label}}</button></sc-for></div>
+<div style="max-width: 420px; margin-bottom: 24px"><label class="lbl" for="artq">Search articles</label><input id="artq" class="inp" value="{{artQ}}" onInput="{{onArtQ}}" placeholder="For example: handwashing"></div>
+<div class="g3">
+<sc-for list="{{artCards}}" as="a" hint-placeholder-count="6">
+<button class="card tilt" style="text-align: left; padding: 0; overflow: hidden; display: block; width: 100%; cursor: pointer" onClick="{{a.open}}">
+<div class="illu" style="{{a.coverStyle}}; height: 150px; position: relative; display: flex; align-items: center; justify-content: center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"/></svg><span class="badge" style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,.92); color: #111">{{a.cat}}</span></div>
+<div style="padding: 18px 20px 20px"><h3 class="h3" style="margin-bottom: 6px">{{a.title}}</h3><p class="muted" style="margin: 0 0 10px; font-size: 14px; line-height: 1.55">{{a.sum}}</p><div class="muted" style="font-size: 13px; font-weight: 600">{{a.mins}} min read</div></div>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{artEmpty}}" hint-placeholder-val="{{false}}"><div class="card muted">No articles match. Try another word or category.</div></sc-if>
+</section>
+</sc-if>
+
+<!-- ARTICLE -->
+<sc-if value="{{isArticle}}" hint-placeholder-val="{{false}}">
+<article class="wrap" style="padding-top: 32px; padding-bottom: 64px; max-width: 860px">
+<button class="btn btn-g" style="margin-bottom: 18px" onClick="{{goLearn}}">All articles</button>
+<div class="illu" style="{{aCoverStyle}}; border-radius: 20px; height: 200px; display: flex; align-items: center; justify-content: center; margin-bottom: 22px"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{aIcon}}"/></svg></div>
+<div class="row" style="gap: 8px; margin-bottom: 10px"><span class="badge b-ok">{{aCat}}</span><span class="badge b-mute">{{aMins}} min read</span></div>
+<h1 style="font-size: 40px; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 800">{{aTitle}}</h1>
+<p class="muted" style="font-size: 19px; line-height: 1.6; margin: 0 0 26px">{{aSum}}</p>
+<div style="display: grid; gap: 14px; font-size: 17px; line-height: 1.7">
+<sc-for list="{{aBlocks}}" as="b" hint-placeholder-count="6">
+<div>
+<sc-if value="{{b.isH}}" hint-placeholder-val="{{false}}"><h2 style="font-size: 24px; font-weight: 800; margin: 14px 0 0; letter-spacing: -0.02em">{{b.text}}</h2></sc-if>
+<sc-if value="{{b.isP}}" hint-placeholder-val="{{true}}"><p style="margin: 0">{{b.text}}</p></sc-if>
+<sc-if value="{{b.isLi}}" hint-placeholder-val="{{false}}"><ul style="margin: 0; padding-left: 22px; display: grid; gap: 8px"><sc-for list="{{b.items}}" as="i" hint-placeholder-count="3"><li>{{i.t}}</li></sc-for></ul></sc-if>
+</div>
+</sc-for>
+</div>
+<div class="card" style="background: var(--okbg); border-color: transparent; margin-top: 28px"><h2 class="h3" style="margin-bottom: 10px; color: var(--okink)">Key takeaways</h2><ul style="margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.55"><sc-for list="{{aTake}}" as="t" hint-placeholder-count="3"><li>{{t.t}}</li></sc-for></ul></div>
+<sc-if value="{{aHasSources}}" hint-placeholder-val="{{true}}"><div style="margin-top: 22px"><div style="font-weight: 800; margin-bottom: 6px">Sources and further reading</div><ul style="margin: 0; padding-left: 20px; display: grid; gap: 4px"><sc-for list="{{aSources}}" as="s" hint-placeholder-count="1"><li><a href="{{s.url}}" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0">{{s.t}}</a></li></sc-for></ul></div></sc-if>
+<sc-if value="{{aOwn}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin-top: 22px; font-size: 14px">This article is Hygieo's own point of view.</p></sc-if>
+<p class="muted" style="margin-top: 18px; font-size: 13px; line-height: 1.5">General information only. It is not legal, medical or official regulatory advice. Check current rules with FSSAI or your Food Safety Officer, and see a doctor for health concerns.</p>
+<h2 class="h2" style="margin-top: 40px; font-size: 26px">Keep reading</h2>
+<div class="g2" style="margin-top: 14px">
+<sc-for list="{{aRelated}}" as="a" hint-placeholder-count="2">
+<button class="card tilt" style="text-align: left; padding: 0; overflow: hidden; display: block; width: 100%; cursor: pointer" onClick="{{a.open}}">
+<div class="illu" style="{{a.coverStyle}}; height: 110px; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"/></svg></div>
+<div style="padding: 16px 18px 18px"><h3 class="h3" style="margin-bottom: 4px; font-size: 17px">{{a.title}}</h3><div class="muted" style="font-size: 13px; font-weight: 600">{{a.mins}} min read</div></div>
+</button>
+</sc-for>
+</div>
+</article>
 </sc-if>
 
 <!-- SIGN IN -->
@@ -872,7 +1045,7 @@ super(props);
 let pref = 'system';
 try { const v = localStorage.getItem('ps-theme'); if (v === 'light' || v === 'dark' || v === 'system') pref = v; } catch (e) {}
 this.state = {
-lang: 'en', proof: {}, aOpen: false, aMsgs: [], aInput: '', aListen: false, aSpeak: true, aQuiz: null, view: 'home', user: null, next: 'dash', menu: '', searchQ: '', aRole: 'owner', dCity: 'Pune', dq: '', dPhone: '', invited: {},
+lang: 'en', art: '', artCat: 'All', artQ: '', demoOn: {}, demoTemp: 4, proof: {}, aOpen: false, aMsgs: [], aInput: '', aListen: false, aSpeak: true, aQuiz: null, view: 'home', user: null, next: 'dash', menu: '', searchQ: '', aRole: 'owner', dCity: 'Pune', dq: '', dPhone: '', invited: {},
 dAlerts: [
 { id: 'd1', type: 'resolved', text: 'Sample Kitchen marked your feedback about cold food at Table 2 as resolved.', time: '2 days ago', read: false, go: 'd-mine' },
 { id: 'd2', type: 'system', text: 'Welcome to Hygieo. Scan a table QR code to give private feedback.', time: '1 week ago', read: true, go: 'diner' }
@@ -906,7 +1079,58 @@ cName: '', cEmail: '', cMsg: '', cErr: '', cSent: false,
 toast: '', repTick: 0
 };
 }
+componentDidMount() {
+try {
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.querySelector('.ps');
+if (root && !reduce) {
+this._mv = (e) => {
+if (e.pointerType === 'touch') return;
+const sc = e.target.closest ? e.target.closest('.scene,.tilt') : null;
+if (!sc) return;
+const r = sc.getBoundingClientRect();
+const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+const t = sc.classList.contains('scene') ? sc.firstElementChild : sc;
+if (t) { t.style.setProperty('--ry', (x * 16).toFixed(1) + 'deg'); t.style.setProperty('--rx', (-y * 12).toFixed(1) + 'deg'); t.classList.add('moving'); }
+};
+this._lv = (e) => {
+const sc = e.target.closest ? e.target.closest('.scene,.tilt') : null;
+if (!sc) return;
+const t = sc.classList.contains('scene') ? sc.firstElementChild : sc;
+if (t) { t.style.removeProperty('--ry'); t.style.removeProperty('--rx'); t.classList.remove('moving'); }
+};
+root.addEventListener('pointermove', this._mv);
+root.addEventListener('pointerout', this._lv);
+this._root = root;
+if ('IntersectionObserver' in window) {
+root.classList.add('rv');
+this._io = new IntersectionObserver((es) => { es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); this._io.unobserve(en.target); this._count(en.target); } }); }, { threshold: 0.15 });
+}
+}
+this._scan();
+} catch (e) {}
+}
+componentWillUnmount() {
+try { if (this._root) { this._root.removeEventListener('pointermove', this._mv); this._root.removeEventListener('pointerout', this._lv); } if (this._io) this._io.disconnect(); } catch (e) {}
+}
+_count(el) {
+try {
+el.querySelectorAll('.cnt').forEach((c) => {
+if (c._done) return; c._done = true;
+const to = parseInt(c.getAttribute('data-to'), 10) || 0; const t0 = performance.now();
+const step = (t) => { const p = Math.min(1, (t - t0) / 900); c.textContent = String(Math.round(to * p)); if (p < 1) requestAnimationFrame(step); };
+c.textContent = '0'; requestAnimationFrame(step);
+});
+} catch (e) {}
+}
+_scan() {
+try {
+if (!this._io) return;
+document.querySelectorAll('.reveal:not(.in)').forEach((el) => { if (!el._obs) { el._obs = true; this._io.observe(el); } });
+} catch (e) {}
+}
 componentDidUpdate() {
+this._scan();
 try { const el = document.getElementById('ps-msgs'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {}
 }
 toastMsg(msg, extra) {
@@ -939,8 +1163,8 @@ const goV = (v) => () => this.setState({ view: v, menu: '' });
 const chip = (label, on, pick) => ({ label, on: on ? 'true' : 'false', cls: on ? 'on' : '', pick });
 // language (menus, top bar and key headings)
 const LANG = {
-hi: { 'Dashboard': 'डैशबोर्ड', 'Daily checklist': 'रोज़ की चेकलिस्ट', 'Documents and warnings': 'दस्तावेज़ और चेतावनियाँ', 'Diner feedback': 'ग्राहक फ़ीडबैक', 'Table QR codes': 'टेबल QR कोड', 'Reports': 'रिपोर्ट', 'Staff training': 'स्टाफ प्रशिक्षण', 'Streak and badge': 'स्ट्रीक और बैज', 'Inspection mode': 'निरीक्षण मोड', 'Helplines': 'हेल्पलाइन', 'Alerts': 'अलर्ट', 'Settings': 'सेटिंग्स', 'Account': 'खाता', 'Explore restaurants': 'रेस्तराँ खोजें', 'Scan and give feedback': 'स्कैन करें और फ़ीडबैक दें', 'My feedback': 'मेरा फ़ीडबैक', 'Sign in': 'साइन इन', 'Get started': 'शुरू करें', 'Scan QR code': 'QR कोड स्कैन करें', 'How it works': 'यह कैसे काम करता है', 'Features': 'सुविधाएँ', 'Pricing': 'कीमत', 'FAQ': 'सामान्य प्रश्न', 'Contact': 'संपर्क', 'Diner demo': 'डिनर डेमो', 'Good morning': 'सुप्रभात', 'Good afternoon': 'नमस्कार', 'Good evening': 'शुभ संध्या', 'Hello': 'नमस्ते', 'I own a restaurant': 'मैं रेस्तराँ का मालिक हूँ', "I'm a diner": 'मैं ग्राहक हूँ', 'HERO_H': 'निरीक्षण के लिए हमेशा तैयार रहें। शिकायतें सार्वजनिक होने से पहले सुलझाएँ।', 'HERO_P': 'रोज़ की हाइजीन चेकलिस्ट, ग्राहकों के लिए निजी फ़ीडबैक लाइन, और लाइसेंस खत्म होने से पहले चेतावनियाँ। हर आउटलेट के लिए एक जगह।' },
-mr: { 'Dashboard': 'डॅशबोर्ड', 'Daily checklist': 'रोजची चेकलिस्ट', 'Documents and warnings': 'कागदपत्रे आणि इशारे', 'Diner feedback': 'ग्राहक अभिप्राय', 'Table QR codes': 'टेबल QR कोड', 'Reports': 'अहवाल', 'Staff training': 'कर्मचारी प्रशिक्षण', 'Streak and badge': 'स्ट्रीक आणि बॅज', 'Inspection mode': 'तपासणी मोड', 'Helplines': 'हेल्पलाइन', 'Alerts': 'अलर्ट', 'Settings': 'सेटिंग्ज', 'Account': 'खाते', 'Explore restaurants': 'रेस्टॉरंट शोधा', 'Scan and give feedback': 'स्कॅन करा आणि अभिप्राय द्या', 'My feedback': 'माझा अभिप्राय', 'Sign in': 'साइन इन', 'Get started': 'सुरू करा', 'Scan QR code': 'QR कोड स्कॅन करा', 'How it works': 'हे कसे चालते', 'Features': 'वैशिष्ट्ये', 'Pricing': 'किंमत', 'FAQ': 'सामान्य प्रश्न', 'Contact': 'संपर्क', 'Diner demo': 'डिनर डेमो', 'Good morning': 'शुभ सकाळ', 'Good afternoon': 'शुभ दुपार', 'Good evening': 'शुभ संध्याकाळ', 'Hello': 'नमस्कार', 'I own a restaurant': 'माझे रेस्टॉरंट आहे', "I'm a diner": 'मी ग्राहक आहे', 'HERO_H': 'तपासणीसाठी नेहमी तयार रहा. तक्रारी सार्वजनिक होण्यापूर्वी सोडवा.', 'HERO_P': 'रोजची स्वच्छता चेकलिस्ट, ग्राहकांसाठी खाजगी अभिप्राय सुविधा आणि परवाना संपण्यापूर्वी इशारे. प्रत्येक आउटलेटसाठी एकच जागा.' }
+hi: { 'Articles': 'लेख', 'Dashboard': 'डैशबोर्ड', 'Daily checklist': 'रोज़ की चेकलिस्ट', 'Documents and warnings': 'दस्तावेज़ और चेतावनियाँ', 'Diner feedback': 'ग्राहक फ़ीडबैक', 'Table QR codes': 'टेबल QR कोड', 'Reports': 'रिपोर्ट', 'Staff training': 'स्टाफ प्रशिक्षण', 'Streak and badge': 'स्ट्रीक और बैज', 'Inspection mode': 'निरीक्षण मोड', 'Helplines': 'हेल्पलाइन', 'Alerts': 'अलर्ट', 'Settings': 'सेटिंग्स', 'Account': 'खाता', 'Explore restaurants': 'रेस्तराँ खोजें', 'Scan and give feedback': 'स्कैन करें और फ़ीडबैक दें', 'My feedback': 'मेरा फ़ीडबैक', 'Sign in': 'साइन इन', 'Get started': 'शुरू करें', 'Scan QR code': 'QR कोड स्कैन करें', 'How it works': 'यह कैसे काम करता है', 'Features': 'सुविधाएँ', 'Pricing': 'कीमत', 'FAQ': 'सामान्य प्रश्न', 'Contact': 'संपर्क', 'Diner demo': 'डिनर डेमो', 'Good morning': 'सुप्रभात', 'Good afternoon': 'नमस्कार', 'Good evening': 'शुभ संध्या', 'Hello': 'नमस्ते', 'I own a restaurant': 'मैं रेस्तराँ का मालिक हूँ', "I'm a diner": 'मैं ग्राहक हूँ', 'HERO_H': 'निरीक्षण के लिए हमेशा तैयार रहें। शिकायतें सार्वजनिक होने से पहले सुलझाएँ।', 'HERO_P': 'रोज़ की हाइजीन चेकलिस्ट, ग्राहकों के लिए निजी फ़ीडबैक लाइन, और लाइसेंस खत्म होने से पहले चेतावनियाँ। हर आउटलेट के लिए एक जगह।' },
+mr: { 'Articles': 'लेख', 'Dashboard': 'डॅशबोर्ड', 'Daily checklist': 'रोजची चेकलिस्ट', 'Documents and warnings': 'कागदपत्रे आणि इशारे', 'Diner feedback': 'ग्राहक अभिप्राय', 'Table QR codes': 'टेबल QR कोड', 'Reports': 'अहवाल', 'Staff training': 'कर्मचारी प्रशिक्षण', 'Streak and badge': 'स्ट्रीक आणि बॅज', 'Inspection mode': 'तपासणी मोड', 'Helplines': 'हेल्पलाइन', 'Alerts': 'अलर्ट', 'Settings': 'सेटिंग्ज', 'Account': 'खाते', 'Explore restaurants': 'रेस्टॉरंट शोधा', 'Scan and give feedback': 'स्कॅन करा आणि अभिप्राय द्या', 'My feedback': 'माझा अभिप्राय', 'Sign in': 'साइन इन', 'Get started': 'सुरू करा', 'Scan QR code': 'QR कोड स्कॅन करा', 'How it works': 'हे कसे चालते', 'Features': 'वैशिष्ट्ये', 'Pricing': 'किंमत', 'FAQ': 'सामान्य प्रश्न', 'Contact': 'संपर्क', 'Diner demo': 'डिनर डेमो', 'Good morning': 'शुभ सकाळ', 'Good afternoon': 'शुभ दुपार', 'Good evening': 'शुभ संध्याकाळ', 'Hello': 'नमस्कार', 'I own a restaurant': 'माझे रेस्टॉरंट आहे', "I'm a diner": 'मी ग्राहक आहे', 'HERO_H': 'तपासणीसाठी नेहमी तयार रहा. तक्रारी सार्वजनिक होण्यापूर्वी सोडवा.', 'HERO_P': 'रोजची स्वच्छता चेकलिस्ट, ग्राहकांसाठी खाजगी अभिप्राय सुविधा आणि परवाना संपण्यापूर्वी इशारे. प्रत्येक आउटलेटसाठी एकच जागा.' }
 };
 const T = (en) => (LANG[s.lang] && LANG[s.lang][en]) || en;
 
@@ -1099,7 +1323,9 @@ const NAV2 = [['alerts', T('Alerts'), IC.bell, unread], ['settings', T('Settings
 const navMap = (n) => ({ label: n[1], icon: n[2], cls: view === n[0] ? 'on' : '', cur: view === n[0] ? 'page' : 'false', go: goV(n[0]), cnt: String(n[3]), hasCnt: n[3] > 0 });
 
 const section = (id) => () => { this.setState({ view: 'home', menu: '' }); setTimeout(() => { try { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 80); };
-const publicLinks = [['How it works', 'how'], ['Features', 'features'], ['Pricing', 'pricing'], ['FAQ', 'faq'], ['Contact', 'contact']].map(l => ({ label: T(l[0]), go: section(l[1]) })).concat([{ label: T('Diner demo'), go: goV('diner') }]);
+const toTop = () => setTimeout(() => { try { window.scrollTo(0, 0); const el = document.querySelector('.topbar'); if (el) el.scrollIntoView(); } catch (e) {} }, 30);
+const goLearn = () => { this.setState({ view: 'learn', menu: '', art: '' }); toTop(); };
+const publicLinks = [['How it works', 'how'], ['Features', 'features'], ['Pricing', 'pricing'], ['FAQ', 'faq'], ['Contact', 'contact']].map(l => ({ label: T(l[0]), go: section(l[1]) })).concat([{ label: T('Articles'), go: goLearn }, { label: T('Diner demo'), go: goV('diner') }]);
 
 const bars = [['Mon', 78], ['Tue', 84], ['Wed', 91], ['Thu', 100], ['Fri', 88], ['Sat', 95]].map(b => ({ d: b[0], v: b[1] + '%', style: 'width: 100%; max-width: 44px; border-radius: 8px 8px 0 0; background: var(--okbg); height: ' + Math.round(b[1] * 1.0) + 'px' })).concat([{ d: 'Today', v: pct + '%', style: 'width: 100%; max-width: 44px; border-radius: 8px 8px 0 0; background: var(--brand); height: ' + Math.max(4, pct) + 'px' }]);
 
@@ -1348,7 +1574,97 @@ const A_CHIPS = aRole === 'owner' ? ['What should I fix first?', 'Fridge 4 degre
 const aGreeting = { id: 'g0', who: 'bot', text: tt(AT.greet) + (aRole === 'owner' ? '' : ''), actions: [] };
 const aList = (s.aMsgs.length ? s.aMsgs : [aGreeting]).map(m => ({ id: m.id, text: m.text, isMe: m.who === 'me', isBot: m.who !== 'me', hasActions: !!(m.actions && m.actions.length), actions: (m.actions || []).map(a => ({ label: a.label, run: runAct(a) })) }));
 
+const WHO = { t: 'WHO: Five Keys to Safer Food', url: 'https://who.int/publications/i/item/9789241594639' };
+const FSS = { t: 'FSSAI: Food Hygiene Rating', url: 'https://fssai.gov.in/cms/hygiene-rating.php' };
+const FSH = { t: 'FSSAI (official site)', url: 'https://fssai.gov.in' };
+const COV = { Basics: 'background: linear-gradient(135deg,#12B5A0,#0B6E8F)', Kitchen: 'background: linear-gradient(135deg,#FFB547,#FF6B6B)', Rules: 'background: linear-gradient(135deg,#6C63FF,#3B3B98)', Diners: 'background: linear-gradient(135deg,#FF6B6B,#C2185B)', Business: 'background: linear-gradient(135deg,#1D2B3A,#12B5A0)' };
+const ARTS = [
+{ id: 'five-keys', cat: 'Basics', mins: 4, feat: true, icon: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z M9 12l2 2 4-4', title: 'The Five Keys to Safer Food', sum: 'The WHO guidance that sits behind almost every kitchen routine.', src: [WHO], blocks: [
+['p', 'The World Health Organization groups safe food handling into five simple habits. They work in a street stall and in a large restaurant alike.'],
+['h', '1. Keep clean'], ['p', 'Wash your hands before handling food and often during preparation. Clean and sanitise surfaces and equipment, and keep pests away from food areas.'],
+['h', '2. Separate raw and cooked'], ['p', 'Keep raw meat, poultry and seafood apart from other foods. Use separate boards and knives, and store raw items below cooked ones.'],
+['h', '3. Cook thoroughly'], ['p', 'Cook food until it is hot all the way through. Bring soups and stews to a boil, and reheat cooked food until it is steaming hot.'],
+['h', '4. Keep food at safe temperatures'], ['p', 'Do not leave cooked food at room temperature for long. Keep cold food cold and hot food hot, and do not thaw food on the counter.'],
+['h', '5. Use safe water and raw materials'], ['p', 'Use safe water, choose fresh food, and check dates. Wash fruit and vegetables, especially if eaten raw.'],
+['p', 'Hygieo\'s daily checklist follows these same ideas, so ticking it each day builds the habit.']],
+take: ['Clean, separate, cook, chill, and use safe water.', 'Small daily habits prevent most problems.', 'The same five keys apply to a home kitchen and a restaurant.'] },
+{ id: 'danger-zone', cat: 'Kitchen', mins: 3, feat: true, icon: 'M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z', title: 'The temperature danger zone', sum: 'Why food between 5°C and 60°C is a risk, and how to stay out of it.', src: [WHO], blocks: [
+['p', 'Germs multiply fastest at warm temperatures. The range between a cold fridge and hot holding is often called the danger zone.'],
+['h', 'The numbers to remember'], ['li', ['Keep cold food at 5°C or below.', 'Keep hot food at 60°C or above.', 'Do not leave cooked food at room temperature for more than about two hours.']],
+['h', 'In practice'], ['li', ['Check the fridge with a thermometer, not by feel.', 'Cool big pots in smaller containers so they chill faster.', 'Reheat leftovers until steaming hot all the way through.', 'Log temperatures daily. Hygieo\'s checklist has a place for it.']],
+['p', 'Try the slider on the Hygieo home page to see how the zones look.']],
+take: ['Cold at 5°C or below, hot at 60°C or above.', 'Two hours at room temperature is the usual limit.', 'Measure, and write it down.'] },
+{ id: 'handwashing', cat: 'Basics', mins: 3, icon: 'M12 2.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0C6 9.5 9 6.5 12 2.5z', title: 'Handwashing that actually works', sum: 'When to wash, and the steps that matter.', src: [WHO], blocks: [
+['p', 'Hands carry germs from raw food, phones, money and bins into the food you serve. Good handwashing is the cheapest safety tool in a kitchen.'],
+['h', 'When to wash'], ['li', ['Before starting work and after breaks or using the toilet.', 'After touching raw meat, eggs, waste, or your face and phone.', 'Between handling raw and ready-to-eat food.']],
+['h', 'How to wash'], ['li', ['Wet hands and apply enough soap to cover them.', 'Rub palms, backs of hands, between fingers, thumbs and nails.', 'Rinse well and dry with a clean towel or disposable paper.']],
+['p', 'Many guides teach about 20 seconds of scrubbing. The full WHO procedure takes 40 to 60 seconds. Keep soap and a working tap at every wash station, and check them each day.']],
+take: ['Wash at the right moments, not just before shifts.', 'Soap, scrub every part of the hand, then dry.', 'A stocked wash station makes it easy.'] },
+{ id: 'cross-contamination', cat: 'Kitchen', mins: 3, icon: 'M4 7h16M4 12h16M4 17h16M9 4v16', title: 'Stopping cross-contamination', sum: 'How germs travel from raw to ready-to-eat food, and how to block the path.', src: [WHO], blocks: [
+['p', 'Cross-contamination happens when germs move from one food, hand or surface to another. Raw meat juices on a salad board are a classic case.'],
+['h', 'Habits that block it'], ['li', ['Use colour-coded or separate boards and knives for raw and cooked food.', 'Store raw food on lower shelves, in covered containers.', 'Wash and sanitise surfaces between tasks.', 'Do not reuse a plate or tray that held raw food.']],
+['p', 'Hygieo\'s checklist has a dedicated point for keeping raw and cooked food apart.']],
+take: ['Separate boards, shelves and containers.', 'Raw goes below cooked in the fridge.', 'Sanitise between tasks.'] },
+{ id: 'licences', cat: 'Rules', mins: 4, icon: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6', title: 'Licences and records: what to keep ready', sum: 'A plain-language look at FSSAI paperwork for food businesses.', src: [FSH, FSS], blocks: [
+['p', 'In India, food businesses generally need an FSSAI registration or licence. Which one depends on the type of business and its size, so check the current rules for your case.'],
+['h', 'Keep these where you can find them'], ['li', ['Your FSSAI registration or licence, shown where customers can see it.', 'Pest control and water test records, if you keep them.', 'Medical fitness records for food handlers, where your licence conditions ask for them.', 'Your daily hygiene checklist and temperature logs.']],
+['h', 'Do not wait for expiry'], ['p', 'Renewals take time. Set reminders well ahead. Hygieo sends three warnings before it escalates, so you have room to act.'],
+['p', 'This is a general overview. Confirm current requirements with FSSAI or your Food Safety Officer.']],
+take: ['Check which registration or licence applies to you.', 'Keep records in one place.', 'Renew early.'] },
+{ id: 'allergens', cat: 'Kitchen', mins: 3, icon: 'M12 3l9 16H3z M12 10v4 M12 17h.01', title: 'Allergens: tell guests and keep them safe', sum: 'Why allergies are serious, and simple ways to reduce the risk.', src: [WHO], blocks: [
+['p', 'For some guests, a small amount of an allergen can cause a severe reaction. Common triggers include peanuts, tree nuts, milk, eggs, fish, shellfish, soy, wheat and sesame.'],
+['h', 'What a kitchen can do'], ['li', ['Know the ingredients in every dish, including sauces and oils.', 'Train staff to say "I will check" rather than guess.', 'Use clean utensils and boards for allergy orders.', 'Make it easy for guests to ask, and note it on the order.']],
+['p', 'A guest who feels unwell after eating should get medical help. In an emergency, call 108.']],
+take: ['Know every ingredient.', 'Never guess; check.', 'Use clean tools for allergy orders.'] },
+{ id: 'pests', cat: 'Kitchen', mins: 3, icon: 'M9 9h6v6H9z M12 3v3 M12 18v3 M3 12h3 M18 12h3', title: 'Keeping pests out of the kitchen', sum: 'Prevention first: close the gaps, cover the food, take out the waste.', src: [WHO], blocks: [
+['p', 'Flies, cockroaches and rodents carry germs. Prevention is cheaper than a clean-up after an infestation.'],
+['h', 'Everyday prevention'], ['li', ['Keep bins covered and empty them daily.', 'Store food in sealed containers, off the floor.', 'Fix gaps around doors, pipes and drains.', 'Clean spills and crumbs the same day.']],
+['h', 'Professional help'], ['p', 'Use a licensed pest control service and keep their visit record. Hygieo tracks the certificate expiry for you.']],
+take: ['Cover, seal and clean daily.', 'Close entry points.', 'Keep your pest control record current.'] },
+{ id: 'food-poisoning', cat: 'Diners', mins: 4, feat: true, icon: 'M12 8v4 M12 16h.01 M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', title: 'If you think food made you ill', sum: 'What to do as a diner, and where to report a serious problem.', src: [FSH], blocks: [
+['p', 'Most upset stomachs pass in a day or two, but some cases are serious. Look after yourself first.'],
+['h', 'First'], ['li', ['Drink fluids and rest.', 'Get medical help if symptoms are severe, last long, or affect a child, an older person or a pregnant person.', 'In an emergency, call 108.']],
+['h', 'Then, if you want to report it'], ['li', ['Note the place, date, time and what you ate.', 'Keep any packaging or receipt.', 'Report to FSSAI. The helpline is 1800-11-2100, and there is also the Food Safety Connect app. Check the FSSAI site for current details.']],
+['p', 'For a small issue like an unclean table or a warm dish, a private note through Hygieo lets the restaurant fix it quickly without a public post.']],
+take: ['Health first, report second.', 'Keep notes and receipts.', 'Serious cases go to official channels.'] },
+{ id: 'private-feedback', cat: 'Business', mins: 3, icon: 'M4 5h16v11H8l-4 4z', title: 'Why private feedback beats public reviews', sum: 'Hygieo\'s view on fixing problems quickly and fairly.', src: [], own: true, blocks: [
+['p', 'A public one-star review tells the world something went wrong but gives the owner little chance to fix it. A private note reaches the person who can act, while the guest is still there.'],
+['h', 'Why it helps'], ['li', ['Owners hear about issues the same day.', 'Guests get a reply instead of a silent review.', 'Staff can fix the cause, such as a dirty jug, before the next table.']],
+['p', 'Serious cases still belong with the official channels. Private feedback is for the everyday issues that can be fixed on the spot.']],
+take: ['Private notes reach the right person fast.', 'Fixing beats arguing.', 'Serious problems go to the authorities.'] }
+];
+
+const openArt = (id) => () => { this.setState({ view: 'article', art: id, menu: '' }); toTop(); };
+const card = (a) => ({ title: a.title, sum: a.sum, cat: a.cat, mins: String(a.mins), icon: a.icon, coverStyle: COV[a.cat], open: openArt(a.id) });
+const q = s.artQ.trim().toLowerCase();
+const artList = ARTS.filter(a => (s.artCat === 'All' || a.cat === s.artCat) && (!q || (a.title + ' ' + a.sum + ' ' + a.cat).toLowerCase().includes(q)));
+const curArt = ARTS.find(a => a.id === s.art) || ARTS[0];
+const DEMO = [['hand-wash station is stocked', 'soap'], ['fridge is at 5°C or below', 'fridge'], ['raw and cooked food are kept apart', 'sep'], ['FSSAI licence is displayed', 'lic'], ['pest control certificate is valid', 'pest'], ['bins are covered', 'bins']];
+const dOn = s.demoOn;
+const dN = DEMO.filter(d => dOn[d[1]]).length;
+const dScore = Math.round(dN * 100 / DEMO.length);
+const dTier = dScore === 100 ? 'Inspection-ready' : dScore >= 67 ? 'Looking good' : dScore >= 34 ? 'Getting there' : 'Needs attention';
+const dMsg = dScore === 100 ? 'Every point is covered. Keep logging it daily.' : dScore === 0 ? 'Tick what your kitchen already does.' : 'Cover the remaining points to reach inspection-ready.';
+const dt = s.demoTemp;
+const zone = dt <= 5 ? ['Safe: cold storage', 'b-ok', 'At or below 5°C, germs grow slowly. This is where the fridge should be.'] : dt < 60 ? ['Danger zone', 'b-bad', 'Between 5°C and 60°C germs can multiply quickly. Do not leave food here for more than about two hours.'] : ['Safe: hot holding', 'b-ok', 'At 60°C or above, hot food is held safely. Make sure it was cooked through first.'];
+const setT = (v) => () => this.setState({ demoTemp: v });
+const artExtra = {
+isLearn: view === 'learn', isArticle: view === 'article', goLearn,
+artFeatured: ARTS.filter(a => a.feat).map(card), artCards: artList.map(card), artEmpty: artList.length === 0,
+artCatChips: ['All', 'Basics', 'Kitchen', 'Rules', 'Diners', 'Business'].map(c => chip(c, s.artCat === c, () => this.setState({ artCat: c }))),
+artQ: s.artQ, onArtQ: (e) => this.setState({ artQ: e.target.value }),
+aTitle: curArt.title, aCat: curArt.cat, aMins: String(curArt.mins), aSum: curArt.sum, aIcon: curArt.icon, aCoverStyle: COV[curArt.cat], aOwn: !!curArt.own,
+aBlocks: curArt.blocks.map(b => ({ isH: b[0] === 'h', isP: b[0] === 'p', isLi: b[0] === 'li', text: b[0] === 'li' ? '' : b[1], items: b[0] === 'li' ? b[1].map(t => ({ t })) : [] })),
+aTake: curArt.take.map(t => ({ t })), aHasSources: curArt.src.length > 0, aSources: curArt.src,
+aRelated: ARTS.filter(a => a.id !== curArt.id && (a.cat === curArt.cat || a.feat)).slice(0, 2).map(card),
+demoItems: DEMO.map(d => ({ label: d[0].charAt(0).toUpperCase() + d[0].slice(1), on: dOn[d[1]] ? 'true' : 'false', cls: dOn[d[1]] ? 'on' : '', state: dOn[d[1]] ? 'Yes' : 'Not yet', toggle: () => this.setState({ demoOn: { ...dOn, [d[1]]: !dOn[d[1]] } }) })),
+demoScore: String(dScore), demoTier: dTier, demoMsg: dMsg, demoRing: 'stroke: var(--brand); stroke-dashoffset: ' + (339.3 * (1 - dScore / 100)).toFixed(1),
+demoTemp: String(dt), onDemoTemp: (e) => this.setState({ demoTemp: parseInt(e.target.value, 10) || 0 }),
+tempZone: zone[0], tempBadge: zone[1], tempMsg: zone[2], tempMark: 'left: ' + dt + '%',
+tempPresets: [['Fridge 4°C', 4], ['Room 30°C', 30], ['Hot hold 65°C', 65]].map(p => chip(p[0], dt === p[1], setT(p[1]))),
+};
 const extra = {
+...artExtra,
 searchQ: s.searchQ, onSearch: (e) => this.setState({ searchQ: e.target.value, menu: '' }),
 hasSearch: sq.length > 0, searchResults, noResults: sq.length > 0 && searchResults.length === 0,
 toggleQuick: () => this.setState({ menu: s.menu === 'quick' ? '' : 'quick' }),
