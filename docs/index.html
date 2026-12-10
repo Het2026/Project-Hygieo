@@ -14,7 +14,7 @@ body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
-.ps{--bg:#F6F7F2;--card:#FFFFFF;--ink:#1B2420;--mute:#43524B;--line:#DDE3DE;--soft:#EEF2EE;--brand:#0B6E6E;--brand-ink:#FFFFFF;--okbg:#DDF1EC;--okink:#07514F;--warnbg:#FFF1CC;--warnink:#5A4300;--warnline:#C98A00;--badbg:#FFE3DD;--badink:#7A1A0A;--badline:#B3261E;--dot:#B3261E;--dot-ink:#FFFFFF;--logo-bg:#0B6E6E;--logo-ring:#FAFAF6;--logo-check:#F2B41B;--input:#8FA597}
+.ps{--bg:#F7F7FC;--card:#FFFFFF;--ink:#14142B;--mute:#4A4A68;--line:#E4E4F2;--soft:#EFEFFA;--brand:#4338CA;--brand-ink:#FFFFFF;--okbg:#E8E6FF;--okink:#2A2380;--warnbg:#FFF1CC;--warnink:#5A4300;--warnline:#C98A00;--badbg:#FFE3DD;--badink:#7A1A0A;--badline:#B3261E;--dot:#E5484D;--dot-ink:#FFFFFF;--logo-bg:#4338CA;--logo-ring:#FFFFFF;--logo-check:#FFB547;--input:#9A9AB8}
 .ps[data-theme=dark]{--bg:#0A0A0A;--card:#141414;--ink:#F5F5F5;--mute:#A8A8A8;--line:#2C2C2C;--soft:#1D1D1D;--brand:#FFFFFF;--brand-ink:#0A0A0A;--okbg:#242424;--okink:#F0F0F0;--warnbg:#2A2A2A;--warnink:#FFFFFF;--warnline:#9A9A9A;--badbg:#FFFFFF;--badink:#0A0A0A;--badline:#FFFFFF;--dot:#FFFFFF;--dot-ink:#0A0A0A;--logo-bg:#FFFFFF;--logo-ring:#0A0A0A;--logo-check:#0A0A0A;--input:#6E6E6E}
 .ps a{color:var(--brand)}
 .ps button:focus-visible,.ps a:focus-visible,.ps input:focus-visible,.ps select:focus-visible,.ps textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
@@ -48,9 +48,9 @@ button{cursor:pointer}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
 @media (prefers-reduced-motion:reduce){.fl1,.fl2,.fl3,.swing3d,.cube{animation:none}.ps.rv .reveal{opacity:1;transform:none}.tilt,.scene-in,.ringfg,.tempmark{transition:none}}
 button.card{display:flex !important;flex-direction:column;justify-content:flex-start;align-items:stretch;color:var(--ink);font:inherit;font-family:inherit}
-.banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-radius:20px;padding:28px 32px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(11,110,143,.22)}
+.banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-radius:20px;padding:28px 32px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(67,56,202,.25)}
 .banner .bsvg{flex:0 1 240px;min-width:160px;margin-left:auto}
-.g4>.card.kc{border-top:4px solid #12B5A0;transition:transform .2s,box-shadow .2s}
+.g4>.card.kc{border-top:4px solid #7C6CFF;transition:transform .2s,box-shadow .2s}
 .g4>.card.kc:nth-child(2){border-top-color:#6C63FF}.g4>.card.kc:nth-child(3){border-top-color:#FFB547}.g4>.card.kc:nth-child(4){border-top-color:#FF6B6B}
 .g4>.card.kc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
 .ps[data-theme=dark] .banner{box-shadow:none}
@@ -105,7 +105,13 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 .h1{font-size:32px;font-weight:800;letter-spacing:-0.02em;margin:0}
 .h2{font-size:34px;font-weight:800;letter-spacing:-0.02em;margin:0 0 8px}
 .h3{font-size:20px;font-weight:800;margin:0}
-.sec{padding-top:56px}
+.sec{padding-top:104px}
+.ctr{text-align:center}
+.ctr+p{margin-left:auto !important;margin-right:auto !important;text-align:center}
+.h2{font-size:38px}
+.card{box-shadow:0 1px 2px rgba(20,20,43,.04),0 8px 24px rgba(67,56,202,.06)}
+.ps[data-theme=dark] .card{box-shadow:none}
+.btn{border-radius:12px}
 .divider{border-top:1px solid var(--line)}
 .kpi{font-size:34px;font-weight:800;line-height:1.1}
 .ps input[type=checkbox]{accent-color:var(--brand)}
@@ -206,20 +212,15 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 <section class="wrap" style="padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0">
 <span class="badge b-warn">For restaurants, cafes and cloud kitchens in India</span>
-<h1 style="font-size: 54px; line-height: 1.05; letter-spacing: -0.03em; margin: 20px 0 18px; font-weight: 800">{{heroH}}</h1>
+<h1 style="font-size: 54px; line-height: 1.06; letter-spacing: -0.03em; margin: 20px 0 18px; font-weight: 800">{{heroH}}</h1>
 <p class="muted" style="font-size: 19px; line-height: 1.6; margin: 0 0 28px; max-width: 560px">{{heroP}}</p>
 <div class="row" style="margin-bottom: 24px">
 <button class="btn btn-p" style="min-height: 52px; padding: 0 28px; font-size: 16px" onClick="{{goSignupOwner}}">{{tOwner}}</button>
 <button class="btn btn-g" style="min-height: 52px; padding: 0 28px; font-size: 16px" onClick="{{goSignupDiner}}">{{tDiner}}</button>
 </div>
-<div style="display: grid; gap: 8px; font-size: 15px">
-<div>Diner feedback stays private. Nothing is posted publicly.</div>
-<div>Three warnings before the department is told.</div>
-<div>Points serious cases to the official channels.</div>
-</div>
 </div>
 <div class="scene" aria-hidden="false" role="img" aria-label="Illustration of the Hygieo dashboard, a table QR code and a verified badge floating in 3D">
-<div class="blob" style="width: 260px; height: 260px; background: #12B5A0; left: 4%; top: 6%"></div>
+<div class="blob" style="width: 260px; height: 260px; background: #7C6CFF; left: 4%; top: 6%"></div>
 <div class="blob" style="width: 220px; height: 220px; background: #FFB547; right: 2%; bottom: 8%"></div>
 <div class="scene-in">
 <div class="ly glass" style="left: 4%; top: 12%; width: 74%; padding: 20px; transform: translateZ(10px)">
@@ -255,27 +256,27 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 </section>
 
 <section class="wrap sec">
-<h2 class="h2 reveal">See it in the kitchen and at the table</h2>
-<p class="muted reveal" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Hover over a card. These are illustrations of the product, not photos of real restaurants.</p>
+<h2 class="h2 reveal ctr">See it in the kitchen and at the table</h2>
+<p class="muted reveal" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Illustrations of the product.</p>
 <div class="g3">
 <div class="card tilt reveal" style="padding: 0; overflow: hidden">
-<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a tablet with a daily checklist and a thermometer"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B5A0"/><stop offset="1" stop-color="#0B6E8F"/></linearGradient></defs><rect width="320" height="200" fill="url(#gA)"/><circle cx="270" cy="30" r="46" fill="#ffffff" opacity=".12"/><circle cx="40" cy="175" r="60" fill="#ffffff" opacity=".1"/><rect x="70" y="26" width="150" height="150" rx="16" fill="#ffffff"/><rect x="70" y="26" width="150" height="30" rx="16" fill="#1D2B3A"/><rect x="70" y="40" width="150" height="16" fill="#1D2B3A"/><circle cx="92" cy="41" r="5" fill="#FFB547"/><rect x="104" y="37" width="60" height="8" rx="4" fill="#ffffff" opacity=".7"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="72" width="16" height="16" rx="4" fill="#12B5A0" stroke="none"/><path d="M90 80l3 3 5-6" stroke="#fff"/><rect x="86" y="102" width="16" height="16" rx="4" fill="#12B5A0" stroke="none"/><path d="M90 110l3 3 5-6" stroke="#fff"/><rect x="86" y="132" width="16" height="16" rx="4" fill="#E3E8EE" stroke="none"/></g><rect x="112" y="76" width="86" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="106" width="70" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="136" width="80" height="8" rx="4" fill="#E3E8EE"/><rect x="238" y="58" width="16" height="84" rx="8" fill="#ffffff"/><circle cx="246" cy="150" r="16" fill="#FF6B6B"/><rect x="242" y="96" width="8" height="52" rx="4" fill="#FF6B6B"/><path d="M262 70h12M262 90h8M262 110h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 62c-10-2-14-14-6-20 2-9 16-11 20-3 8-3 16 6 12 14-2 5-6 7-10 7v14H36V62z" fill="#ffffff"/><rect x="34" y="76" width="26" height="6" rx="3" fill="#E3E8EE"/></svg></div>
-<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Daily checklist</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Tick 16 points, log temperatures and attach photo proof, by tap or by voice.</p></div>
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a tablet with a daily checklist and a thermometer"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#3B2FBF"/></linearGradient></defs><rect width="320" height="200" fill="url(#gA)"/><circle cx="270" cy="30" r="46" fill="#ffffff" opacity=".12"/><circle cx="40" cy="175" r="60" fill="#ffffff" opacity=".1"/><rect x="70" y="26" width="150" height="150" rx="16" fill="#ffffff"/><rect x="70" y="26" width="150" height="30" rx="16" fill="#1D2B3A"/><rect x="70" y="40" width="150" height="16" fill="#1D2B3A"/><circle cx="92" cy="41" r="5" fill="#FFB547"/><rect x="104" y="37" width="60" height="8" rx="4" fill="#ffffff" opacity=".7"/><g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="72" width="16" height="16" rx="4" fill="#7C6CFF" stroke="none"/><path d="M90 80l3 3 5-6" stroke="#fff"/><rect x="86" y="102" width="16" height="16" rx="4" fill="#7C6CFF" stroke="none"/><path d="M90 110l3 3 5-6" stroke="#fff"/><rect x="86" y="132" width="16" height="16" rx="4" fill="#E3E8EE" stroke="none"/></g><rect x="112" y="76" width="86" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="106" width="70" height="8" rx="4" fill="#C9D3DD"/><rect x="112" y="136" width="80" height="8" rx="4" fill="#E3E8EE"/><rect x="238" y="58" width="16" height="84" rx="8" fill="#ffffff"/><circle cx="246" cy="150" r="16" fill="#FF6B6B"/><rect x="242" y="96" width="8" height="52" rx="4" fill="#FF6B6B"/><path d="M262 70h12M262 90h8M262 110h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 62c-10-2-14-14-6-20 2-9 16-11 20-3 8-3 16 6 12 14-2 5-6 7-10 7v14H36V62z" fill="#ffffff"/><rect x="34" y="76" width="26" height="6" rx="3" fill="#E3E8EE"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Daily checklist</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Tick, log and attach photo proof.</p></div>
 </div>
 <div class="card tilt reveal" style="padding: 0; overflow: hidden">
-<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a table with a plate and a QR code stand"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs><rect width="320" height="200" fill="url(#gB)"/><circle cx="50" cy="40" r="50" fill="#ffffff" opacity=".14"/><ellipse cx="160" cy="150" rx="140" ry="34" fill="#8A4B2A"/><ellipse cx="160" cy="142" rx="140" ry="34" fill="#B96A3C"/><ellipse cx="110" cy="132" rx="52" ry="16" fill="#ffffff"/><ellipse cx="110" cy="130" rx="38" ry="11" fill="#F1F4F8"/><circle cx="100" cy="124" r="10" fill="#6FCF97"/><circle cx="118" cy="126" r="9" fill="#FF8A4C"/><circle cx="108" cy="119" r="7" fill="#FFD36B"/><rect x="206" y="62" width="64" height="76" rx="10" fill="#ffffff" transform="rotate(-6 238 100)"/><g fill="#1D2B3A" transform="rotate(-6 238 100)"><rect x="216" y="72" width="16" height="16"/><rect x="244" y="72" width="16" height="16"/><rect x="216" y="100" width="16" height="16"/><rect x="238" y="96" width="8" height="8"/><rect x="250" y="106" width="10" height="10"/><rect x="238" y="112" width="8" height="8"/></g><rect x="214" y="120" width="48" height="6" rx="3" fill="#12B5A0" transform="rotate(-6 238 100)"/><rect x="40" y="34" width="104" height="40" rx="20" fill="#ffffff"/><path d="M62 74l-8 14 22-14z" fill="#ffffff"/><circle cx="62" cy="54" r="5" fill="#12B5A0"/><rect x="74" y="49" width="56" height="8" rx="4" fill="#C9D3DD"/></svg></div>
-<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">QR code on the table</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Diners scan and send private feedback in seconds. No app, no public post.</p></div>
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of a table with a plate and a QR code stand"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6B6B"/></linearGradient></defs><rect width="320" height="200" fill="url(#gB)"/><circle cx="50" cy="40" r="50" fill="#ffffff" opacity=".14"/><ellipse cx="160" cy="150" rx="140" ry="34" fill="#8A4B2A"/><ellipse cx="160" cy="142" rx="140" ry="34" fill="#B96A3C"/><ellipse cx="110" cy="132" rx="52" ry="16" fill="#ffffff"/><ellipse cx="110" cy="130" rx="38" ry="11" fill="#F1F4F8"/><circle cx="100" cy="124" r="10" fill="#6FCF97"/><circle cx="118" cy="126" r="9" fill="#FF8A4C"/><circle cx="108" cy="119" r="7" fill="#FFD36B"/><rect x="206" y="62" width="64" height="76" rx="10" fill="#ffffff" transform="rotate(-6 238 100)"/><g fill="#1D2B3A" transform="rotate(-6 238 100)"><rect x="216" y="72" width="16" height="16"/><rect x="244" y="72" width="16" height="16"/><rect x="216" y="100" width="16" height="16"/><rect x="238" y="96" width="8" height="8"/><rect x="250" y="106" width="10" height="10"/><rect x="238" y="112" width="8" height="8"/></g><rect x="214" y="120" width="48" height="6" rx="3" fill="#7C6CFF" transform="rotate(-6 238 100)"/><rect x="40" y="34" width="104" height="40" rx="20" fill="#ffffff"/><path d="M62 74l-8 14 22-14z" fill="#ffffff"/><circle cx="62" cy="54" r="5" fill="#7C6CFF"/><rect x="74" y="49" width="56" height="8" rx="4" fill="#C9D3DD"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">QR code on the table</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Private feedback in seconds.</p></div>
 </div>
 <div class="card tilt reveal" style="padding: 0; overflow: hidden">
-<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of documents with a verified shield badge"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C63FF"/><stop offset="1" stop-color="#3B3B98"/></linearGradient></defs><rect width="320" height="200" fill="url(#gC)"/><circle cx="280" cy="170" r="60" fill="#ffffff" opacity=".12"/><rect x="48" y="34" width="110" height="140" rx="10" fill="#ffffff" transform="rotate(-8 103 104)"/><rect x="84" y="26" width="110" height="140" rx="10" fill="#F1F4F8" transform="rotate(4 139 96)"/><g fill="#C9D3DD"><rect x="100" y="50" width="70" height="8" rx="4"/><rect x="100" y="70" width="80" height="8" rx="4"/><rect x="100" y="90" width="56" height="8" rx="4"/><rect x="100" y="110" width="76" height="8" rx="4"/></g><path d="M236 40l50 18v38c0 32-21 54-50 68-29-14-50-36-50-68V58z" fill="#12B5A0"/><path d="M236 70c0 0-20 22-20 38a20 20 0 0 0 40 0c0-16-20-38-20-38z" fill="#ffffff"/><path d="M226 108l8 8 14-15" fill="none" stroke="#12B5A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="150" r="22" fill="#FFB547"/><circle cx="82" cy="150" r="15" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M75 150l5 5 9-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Inspection-ready</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Licences, records and warnings on one page, with a streak badge to show your diners.</p></div>
+<div class="illu"><svg viewBox="0 0 320 200" width="100%" style="display: block" role="img" aria-label="Illustration of documents with a verified shield badge"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C63FF"/><stop offset="1" stop-color="#3B3B98"/></linearGradient></defs><rect width="320" height="200" fill="url(#gC)"/><circle cx="280" cy="170" r="60" fill="#ffffff" opacity=".12"/><rect x="48" y="34" width="110" height="140" rx="10" fill="#ffffff" transform="rotate(-8 103 104)"/><rect x="84" y="26" width="110" height="140" rx="10" fill="#F1F4F8" transform="rotate(4 139 96)"/><g fill="#C9D3DD"><rect x="100" y="50" width="70" height="8" rx="4"/><rect x="100" y="70" width="80" height="8" rx="4"/><rect x="100" y="90" width="56" height="8" rx="4"/><rect x="100" y="110" width="76" height="8" rx="4"/></g><path d="M236 40l50 18v38c0 32-21 54-50 68-29-14-50-36-50-68V58z" fill="#7C6CFF"/><path d="M236 70c0 0-20 22-20 38a20 20 0 0 0 40 0c0-16-20-38-20-38z" fill="#ffffff"/><path d="M226 108l8 8 14-15" fill="none" stroke="#7C6CFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="82" cy="150" r="22" fill="#FFB547"/><circle cx="82" cy="150" r="15" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M75 150l5 5 9-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div style="padding: 18px 20px 22px"><h3 class="h3" style="margin-bottom: 6px">Inspection-ready</h3><p class="muted" style="margin: 0; line-height: 1.55; font-size: 15px">Licences, records and a streak badge.</p></div>
 </div>
 </div>
 </section>
 
 <section id="how" class="wrap sec">
-<h2 class="h2">How it works</h2>
-<p class="muted" style="font-size: 17px; margin: 0 0 20px; max-width: 700px">Two sides use Hygieo. Pick one to see the steps.</p>
+<h2 class="h2 ctr">How it works</h2>
+<p class="muted" style="font-size: 17px; margin: 0 0 20px; max-width: 700px">Pick your side.</p>
 <div class="row" style="margin-bottom: 20px"><sc-for list="{{howChips}}" as="c" hint-placeholder-count="2"><button class="chip {{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}">{{c.label}}</button></sc-for></div>
 <div class="g3">
 <sc-for list="{{howSteps}}" as="h" hint-placeholder-count="3">
@@ -285,7 +286,7 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 </section>
 
 <section id="try" class="wrap sec">
-<h2 class="h2 reveal">Try it yourself</h2>
+<h2 class="h2 reveal ctr">Try it yourself</h2>
 <p class="muted reveal" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Two small interactive demos. Nothing is saved.</p>
 <div class="g2">
 <div class="card reveal" style="padding: 28px">
@@ -305,7 +306,7 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 <p class="muted" style="margin: 0 0 16px; font-size: 14px">Drag the slider to set the food temperature.</p>
 <div style="font-size: 52px; font-weight: 800; line-height: 1">{{demoTemp}}°C</div>
 <div class="badge {{tempBadge}}" style="margin: 10px 0 12px; white-space: normal">{{tempZone}}</div>
-<div class="illu" style="position: relative; height: 18px; border-radius: 9px; overflow: hidden; display: flex; margin: 18px 0 8px"><div style="width: 5%; background: #12B5A0"></div><div style="width: 55%; background: #FF6B6B"></div><div style="width: 40%; background: #FFB547"></div></div>
+<div class="illu" style="position: relative; height: 18px; border-radius: 9px; overflow: hidden; display: flex; margin: 18px 0 8px"><div style="width: 5%; background: #7C6CFF"></div><div style="width: 55%; background: #FF6B6B"></div><div style="width: 40%; background: #FFB547"></div></div>
 <div style="position: relative; height: 14px"><div class="tempmark" style="{{tempMark}}"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 0l8 12H0z" style="fill: var(--ink)"/></svg></div></div>
 <input type="range" min="0" max="100" value="{{demoTemp}}" onInput="{{onDemoTemp}}" aria-label="Food temperature in degrees Celsius" style="width: 100%; margin: 6px 0 14px; accent-color: var(--brand)">
 <div class="row" style="gap: 8px; margin-bottom: 14px"><sc-for list="{{tempPresets}}" as="p" hint-placeholder-count="3"><button class="chip {{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for></div>
@@ -316,8 +317,8 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 </section>
 
 <section id="features" class="wrap sec">
-<h2 class="h2">Everything a kitchen needs to stay on top</h2>
-<p class="muted" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Built for busy owners and managers, and simple enough for kitchen staff to use on a phone.</p>
+<h2 class="h2 ctr">Everything a kitchen needs to stay on top</h2>
+<p class="muted" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Simple enough for any kitchen team.</p>
 <div class="g3">
 <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
 <div class="card">
@@ -332,8 +333,7 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 <div class="card" style="padding: 40px; display: flex; flex-wrap: wrap; gap: 32px">
 <div style="flex: 1 1 380px; min-width: 0">
 <h2 class="h2">Three warnings, then the department is told</h2>
-<p class="muted" style="font-size: 17px; line-height: 1.65; margin: 0 0 12px">Hygieo tracks every licence and certificate. If one lapses, the owner gets three warnings. If it is still not renewed, a factual compliance report goes to the area Food Safety Officer.</p>
-<p class="muted" style="line-height: 1.65; margin: 0">Owners agree to this when they sign up. The report holds compliance facts only and never includes diner names, phone numbers or private feedback.</p>
+<p class="muted" style="font-size: 17px; line-height: 1.65; margin: 0">A lapsed licence triggers three warnings. If it is still not renewed, a factual report goes to the Food Safety Office.</p>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: grid; gap: 10px">
 <sc-for list="{{ladder}}" as="s" hint-placeholder-count="4">
@@ -359,16 +359,15 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 </section>
 
 <section class="wrap sec">
-<h2 class="h2">Built to be fair to everyone</h2>
-<p class="muted" style="font-size: 17px; margin: 0 0 24px; max-width: 700px">Hygieo is a private service. It works alongside the official system and never replaces it.</p>
+<h2 class="h2 ctr">Built to be fair to everyone</h2>
 <div class="g4">
 <sc-for list="{{promises}}" as="p" hint-placeholder-count="4"><div class="card" style="background: var(--okbg); border-color: transparent"><div style="font-weight: 800; color: var(--okink); margin-bottom: 6px">{{p.t}}</div><div style="font-size: 14px; line-height: 1.55">{{p.d}}</div></div></sc-for>
 </div>
 </section>
 
 <section id="pricing" class="wrap sec">
-<h2 class="h2">Simple plans per outlet</h2>
-<p class="muted" style="font-size: 17px; margin: 0 0 24px">Prices are placeholders to set after talking to your first restaurants.</p>
+<h2 class="h2 ctr">Simple plans per outlet</h2>
+<p class="muted" style="font-size: 17px; margin: 0 0 24px">Placeholder prices.</p>
 <div class="g3">
 <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
 <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 6px">
@@ -383,7 +382,7 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 </section>
 
 <section id="faq" class="wrap sec" style="max-width: 900px">
-<h2 class="h2">Questions owners ask</h2>
+<h2 class="h2 ctr">Questions owners ask</h2>
 <div style="display: grid; gap: 10px; margin-top: 20px">
 <sc-for list="{{faq}}" as="q" hint-placeholder-count="7">
 <div class="card" style="padding: 0">
@@ -595,7 +594,7 @@ button.card{display:flex !important;flex-direction:column;justify-content:flex-s
 
 <!-- DASHBOARD -->
 <sc-if value="{{pDash}}" hint-placeholder-val="{{true}}">
-<div class="illu banner" style="background: linear-gradient(120deg,#0B6E8F,#12B5A0)"><div style="flex: 1 1 280px; min-width: 0; position: relative; z-index: 1"><h1 class="h1" style="color: #fff">{{greeting}}</h1><p style="margin: 8px 0 0; color: rgba(255,255,255,.9); line-height: 1.6; font-size: 16px">Here is how {{profName}} is doing today. Tick your checklist, answer feedback and keep your licences current.</p></div><div class="bsvg" aria-hidden="true"><svg viewBox="0 0 240 150" width="100%" style="display:block"><circle cx="190" cy="30" r="46" fill="#fff" opacity=".14"/><rect x="30" y="92" width="190" height="14" rx="7" fill="#fff" opacity=".35"/><rect x="62" y="22" width="96" height="76" rx="12" fill="#fff"/><rect x="62" y="22" width="96" height="20" rx="12" fill="#1D2B3A"/><rect x="62" y="32" width="96" height="10" fill="#1D2B3A"/><circle cx="76" cy="32" r="4" fill="#FFB547"/><g fill="#12B5A0"><rect x="74" y="52" width="12" height="12" rx="3"/><rect x="74" y="72" width="12" height="12" rx="3"/></g><path d="M77 58l2 2 4-4M77 78l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="94" y="55" width="52" height="6" rx="3" fill="#C9D3DD"/><rect x="94" y="75" width="40" height="6" rx="3" fill="#C9D3DD"/><rect x="176" y="40" width="12" height="52" rx="6" fill="#fff"/><circle cx="182" cy="98" r="12" fill="#FF6B6B"/><rect x="179" y="62" width="6" height="36" rx="3" fill="#FF6B6B"/><path d="M26 70c-8-2-11-11-5-15 1-7 12-8 15-2 6-2 12 4 9 10-1 4-5 5-8 5v10H27V70z" fill="#fff"/><path d="M110 118l22 0 4 -14 -30 0z" fill="#FFB547" opacity="0"/></svg></div></div>
+<div class="illu banner" style="background: linear-gradient(120deg,#3B2FBF,#7C6CFF)"><div style="flex: 1 1 280px; min-width: 0; position: relative; z-index: 1"><h1 class="h1" style="color: #fff">{{greeting}}</h1><p style="margin: 8px 0 0; color: rgba(255,255,255,.9); line-height: 1.6; font-size: 16px">Here is how {{profName}} is doing today. Tick your checklist, answer feedback and keep your licences current.</p></div><div class="bsvg" aria-hidden="true"><svg viewBox="0 0 240 150" width="100%" style="display:block"><circle cx="190" cy="30" r="46" fill="#fff" opacity=".14"/><rect x="30" y="92" width="190" height="14" rx="7" fill="#fff" opacity=".35"/><rect x="62" y="22" width="96" height="76" rx="12" fill="#fff"/><rect x="62" y="22" width="96" height="20" rx="12" fill="#1D2B3A"/><rect x="62" y="32" width="96" height="10" fill="#1D2B3A"/><circle cx="76" cy="32" r="4" fill="#FFB547"/><g fill="#7C6CFF"><rect x="74" y="52" width="12" height="12" rx="3"/><rect x="74" y="72" width="12" height="12" rx="3"/></g><path d="M77 58l2 2 4-4M77 78l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="94" y="55" width="52" height="6" rx="3" fill="#C9D3DD"/><rect x="94" y="75" width="40" height="6" rx="3" fill="#C9D3DD"/><rect x="176" y="40" width="12" height="52" rx="6" fill="#fff"/><circle cx="182" cy="98" r="12" fill="#FF6B6B"/><rect x="179" y="62" width="6" height="36" rx="3" fill="#FF6B6B"/><path d="M26 70c-8-2-11-11-5-15 1-7 12-8 15-2 6-2 12 4 9 10-1 4-5 5-8 5v10H27V70z" fill="#fff"/><path d="M110 118l22 0 4 -14 -30 0z" fill="#FFB547" opacity="0"/></svg></div></div>
 <div class="g4">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
 <div class="card kc"><div class="muted" style="font-size: 14px; font-weight: 600">{{k.l}}</div><div class="kpi" style="margin: 6px 0 2px">{{k.v}}</div><div class="muted" style="font-size: 13px; margin-bottom: 12px">{{k.s}}</div><button class="btn btn-g" onClick="{{k.go}}">{{k.btn}}</button></div>
@@ -1240,7 +1239,7 @@ const bellRow = isDinerUser ? dAlertRow : alertRow;
 const DAREAS = { Pune: ['Koregaon Park', 'FC Road', 'Camp', 'Kothrud', 'Viman Nagar', 'Aundh', 'Baner', 'Shivajinagar', 'Deccan', 'Hadapsar', 'Kalyani Nagar', 'Pimpri'], Mumbai: ['Colaba', 'Bandra West', 'Andheri East', 'Dadar', 'Juhu', 'Powai', 'Lower Parel', 'Borivali', 'Chembur', 'Malad West', 'Versova', 'Fort'], Delhi: ['Connaught Place', 'Hauz Khas', 'Chandni Chowk', 'Saket', 'Karol Bagh', 'Lajpat Nagar', 'Dwarka', 'Rajouri Garden', 'Nehru Place', 'Greater Kailash', 'Paharganj', 'Janakpuri'], Bengaluru: ['Indiranagar', 'Koramangala', 'Jayanagar', 'MG Road', 'Whitefield', 'HSR Layout', 'Malleshwaram', 'JP Nagar', 'Electronic City', 'Basavanagudi', 'Marathahalli', 'Church Street'], Chennai: ['T. Nagar', 'Mylapore', 'Adyar', 'Anna Nagar', 'Nungambakkam', 'Velachery', 'Besant Nagar', 'Egmore', 'Porur', 'Guindy', 'Alwarpet', 'Tambaram'], Kolkata: ['Park Street', 'Salt Lake', 'Gariahat', 'Howrah', 'New Town', 'Ballygunge', 'Dum Dum', 'Behala', 'Esplanade', 'Jadavpur', 'Tollygunge', 'Shyambazar'], Hyderabad: ['Banjara Hills', 'Charminar', 'Jubilee Hills', 'Gachibowli', 'Secunderabad', 'Madhapur', 'Kukatpally', 'Begumpet', 'Abids', 'Kondapur', 'Tolichowki', 'Himayatnagar'], Ahmedabad: ['Law Garden', 'Navrangpura', 'Maninagar', 'Satellite', 'Bodakdev', 'Prahlad Nagar', 'Vastrapur', 'Ellis Bridge', 'Bopal', 'Paldi', 'Thaltej', 'Naranpura'], Jaipur: ['C-Scheme', 'Malviya Nagar', 'Johari Bazaar', 'Vaishali Nagar', 'Mansarovar', 'Bani Park', 'Tonk Road', 'Jhotwara', 'Raja Park', 'Sodala', 'Ajmer Road', 'Pink Square'] };
 const DBASE = [['Sample Kitchen', 'North Indian', '11 am to 11 pm', 'Rs 800'], ['Sample Tiffins', 'South Indian', '7 am to 10 pm', 'Rs 300'], ['Sample Biryani House', 'Biryani', '12 pm to 11 pm', 'Rs 600'], ['Sample Chaat Corner', 'Street food', '4 pm to 11 pm', 'Rs 200'], ['Sample Cafe', 'Cafe and bakery', '8 am to 11 pm', 'Rs 500'], ['Sample Dosa Point', 'South Indian', '7 am to 11 pm', 'Rs 250'], ['Sample Dhaba', 'Punjabi', '11 am to 12 am', 'Rs 700'], ['Sample Thali House', 'Gujarati and Rajasthani thali', '11 am to 10 pm', 'Rs 450'], ['Sample Grill', 'Kebabs and tandoor', '12 pm to 11 pm', 'Rs 900'], ['Sample Chinese Wok', 'Indo-Chinese', '12 pm to 11 pm', 'Rs 550'], ['Sample Sweets and Snacks', 'Sweets and snacks', '8 am to 10 pm', 'Rs 150'], ['Sample Seafood Kitchen', 'Seafood and coastal', '12 pm to 11 pm', 'Rs 850'], ['Sample Pizza and Pasta', 'Italian', '12 pm to 11 pm', 'Rs 650'], ['Sample Juice Bar', 'Juices and healthy bowls', '8 am to 10 pm', 'Rs 300'], ['Sample Veg Diner', 'Pure vegetarian', '10 am to 11 pm', 'Rs 400'], ['Sample Rolls and Wraps', 'Fast food', '11 am to 1 am', 'Rs 250'], ['Sample Family Restaurant', 'Multi-cuisine', '11 am to 11 pm', 'Rs 750']];
 const dqs = s.dq.trim().toLowerCase();
-const COVS = ['linear-gradient(135deg,#12B5A0,#0B6E8F)', 'linear-gradient(135deg,#FFB547,#FF6B6B)', 'linear-gradient(135deg,#6C63FF,#3B3B98)', 'linear-gradient(135deg,#FF6B6B,#C2185B)', 'linear-gradient(135deg,#1D2B3A,#12B5A0)'];
+const COVS = ['linear-gradient(135deg,#7C6CFF,#3B2FBF)', 'linear-gradient(135deg,#FFB547,#FF6B6B)', 'linear-gradient(135deg,#6C63FF,#3B3B98)', 'linear-gradient(135deg,#FF6B6B,#C2185B)', 'linear-gradient(135deg,#1D2B3A,#7C6CFF)'];
 const dRests = DAREAS[s.dCity].map((a, i) => {
 const b = DBASE[i]; const connected = s.dCity === 'Pune' && i === 0; const key = s.dCity + i; const inv = !!s.invited[key];
 return { cover: 'background: ' + COVS[i % COVS.length], initial: b[0].charAt(0), name: b[0], area: a, meta: b[1] + ' · ' + b[2] + ' · ' + b[3] + ' for two', connected, notConnected: !connected, statusLine: connected ? "Owner's self-check today: " + pct + '%. Reported by the restaurant, not verified.' : 'Not on Hygieo yet.', scan: goV('diner'), inviteLabel: inv ? 'Invited' : 'Invite this restaurant', invDisabled: inv, invite: () => this.toastMsg('Noted. The live version would email the owner an invitation.', { invited: { ...s.invited, [key]: true } }) };
@@ -1585,7 +1584,7 @@ const aList = (s.aMsgs.length ? s.aMsgs : [aGreeting]).map(m => ({ id: m.id, tex
 const WHO = { t: 'WHO: Five Keys to Safer Food', url: 'https://who.int/publications/i/item/9789241594639' };
 const FSS = { t: 'FSSAI: Food Hygiene Rating', url: 'https://fssai.gov.in/cms/hygiene-rating.php' };
 const FSH = { t: 'FSSAI (official site)', url: 'https://fssai.gov.in' };
-const COV = { Basics: 'background: linear-gradient(135deg,#12B5A0,#0B6E8F)', Kitchen: 'background: linear-gradient(135deg,#FFB547,#FF6B6B)', Rules: 'background: linear-gradient(135deg,#6C63FF,#3B3B98)', Diners: 'background: linear-gradient(135deg,#FF6B6B,#C2185B)', Business: 'background: linear-gradient(135deg,#1D2B3A,#12B5A0)' };
+const COV = { Basics: 'background: linear-gradient(135deg,#7C6CFF,#3B2FBF)', Kitchen: 'background: linear-gradient(135deg,#FFB547,#FF6B6B)', Rules: 'background: linear-gradient(135deg,#6C63FF,#3B3B98)', Diners: 'background: linear-gradient(135deg,#FF6B6B,#C2185B)', Business: 'background: linear-gradient(135deg,#1D2B3A,#7C6CFF)' };
 const ARTS = [
 { id: 'five-keys', cat: 'Basics', mins: 4, feat: true, icon: 'M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z M9 12l2 2 4-4', title: 'The Five Keys to Safer Food', sum: 'The WHO guidance that sits behind almost every kitchen routine.', src: [WHO], blocks: [
 ['p', 'The World Health Organization groups safe food handling into five simple habits. They work in a street stall and in a large restaurant alike.'],
@@ -1735,28 +1734,28 @@ showFooter: !inApp && !inDapp,
 chkPct: pct + '%', newFbCount: String(openFb), overdueCount: String(overdue),
 howChips: [chip('For owners', s.howTab === 'owner', () => this.setState({ howTab: 'owner' })), chip('For diners', s.howTab === 'diner', () => this.setState({ howTab: 'diner' }))],
 howSteps: s.howTab === 'owner' ? [
-{ n: '1', t: 'Set up your restaurant', d: 'Add your licences and certificates with their expiry dates, and print the table QR codes.' },
-{ n: '2', t: 'Tick the daily checklist', d: 'Your team ticks 16 simple points on a phone. Every tick is saved with the time as your record.' },
-{ n: '3', t: 'Fix issues and renew on time', d: 'Reply to private feedback and renew documents when warned. Stay ready for any inspection.' }
+{ n: '1', t: 'Set up your restaurant', d: 'Add licences and print table QR codes.' },
+{ n: '2', t: 'Tick the daily checklist', d: 'Your team ticks 16 points on a phone.' },
+{ n: '3', t: 'Fix issues and renew on time', d: 'Reply to feedback and renew on time.' }
 ] : [
-{ n: '1', t: 'Scan the table QR code', d: 'This confirms which restaurant you are in. No app to install.' },
-{ n: '2', t: 'Tell the owner what happened', d: 'Give a star rating, tick the issue and add a note if you like.' },
-{ n: '3', t: 'Get help if it is serious', d: 'If someone became ill, you are shown how to report it officially and who to call.' }
+{ n: '1', t: 'Scan the table QR code', d: 'No app to install.' },
+{ n: '2', t: 'Tell the owner what happened', d: 'Rate it, tick the issue, add a note.' },
+{ n: '3', t: 'Get help if it is serious', d: 'Serious cases go to official channels.' }
 ],
 features: [
-{ t: 'Daily hygiene checklist', d: 'Staff tick items on a phone. Every tick is time stamped and kept as a record.', icon: IC.check },
-{ t: 'Private diner feedback', d: 'Diners scan the QR code on the table, confirm the restaurant and tell you about a problem in seconds.', icon: IC.qr },
-{ t: 'Expiry tracker and warnings', d: 'Track every licence and certificate. Owners get three warnings before the department is told.', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' },
-{ t: 'Inspection-ready reports', d: 'Show your checklist history, documents and fixes on a clean one-page report.', icon: IC.docs },
-{ t: 'Staff training', d: 'Short lessons on handwashing, storage and pests. Track who has done them.', icon: IC.train },
-{ t: 'Alerts that matter', d: 'See unread alerts at a glance and choose which ones reach you by SMS, email and app.', icon: IC.bell }
+{ t: 'Daily hygiene checklist', d: 'Time-stamped ticks, kept as records.', icon: IC.check },
+{ t: 'Private diner feedback', d: 'Diners scan a table QR and tell you in seconds.', icon: IC.qr },
+{ t: 'Expiry tracker and warnings', d: 'Three warnings before the department is told.', icon: 'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' },
+{ t: 'Inspection-ready reports', d: 'A clean one-page report for any inspection.', icon: IC.docs },
+{ t: 'Staff training', d: 'Short lessons. Track who finished.', icon: IC.train },
+{ t: 'Alerts that matter', d: 'Choose what reaches you by SMS, email or app.', icon: IC.bell }
 ],
 ladder: stepDefs.map(d => ({ t: d[0], day: d[1], d: d[2] })),
 promises: [
-{ t: 'No pay-to-remove', d: 'Nobody can pay to hide or edit feedback. Paid plans only add tools.' },
-{ t: 'Verified diners', d: 'Feedback needs a scanned table code. Repeat or fake reports are limited.' },
-{ t: 'Official results only', d: 'Inspection outcomes are shown only when the authority has published them.' },
-{ t: 'Your data is protected', d: 'We ask for consent, store data securely and hide diner phone numbers.' }
+{ t: 'No pay-to-remove', d: 'Nobody can pay to hide feedback.' },
+{ t: 'Verified diners', d: 'Feedback needs a scanned table code.' },
+{ t: 'Official results only', d: 'Only published inspection results.' },
+{ t: 'Your data is protected', d: 'Consent first. Phone numbers hidden.' }
 ],
 plans: PLANS.map((p, i) => ({ ...p, pts: p.pts.map(t => ({ t })), btnCls: i === 1 ? 'btn-p' : 'btn-g' })),
 faq: FAQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, exp: s.faq === i ? 'true' : 'false', sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
