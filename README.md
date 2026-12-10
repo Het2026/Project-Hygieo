@@ -1,5 +1,9 @@
 # Hygieo
 
+**Live demo:** https://het2026.github.io/Project-Hygieo/  
+(If it shows a 404, turn on GitHub Pages: repo Settings → Pages → Deploy from a branch → `main` and folder `/ (root)` or `/docs` → Save, then wait 1–2 minutes.)
+
+
 A restaurant food-hygiene compliance prototype for India, with two account types.
 
 - **Restaurant owners:** dashboard, daily 16-point checklist, licence expiry tracking with three warnings, private diner feedback inbox, table QR code, reports, training and helplines.
